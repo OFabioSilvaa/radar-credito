@@ -14,6 +14,7 @@ Variáveis de ambiente (opcionais):
 """
 import json
 import os
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -39,9 +40,19 @@ def baixar_serie(codigo, dias):
     inicio = (hoje - timedelta(days=dias)).strftime("%d/%m/%Y")
     url = (f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
            f"?formato=json&dataInicial={inicio}&dataFinal={hoje.strftime('%d/%m/%Y')}")
-    req = urllib.request.Request(url, headers={"User-Agent": "radar-credito"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        dados = json.load(r)
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (radar-credito)",
+                                               "Accept": "application/json"})
+    # a API do BC às vezes responde 502/503: tento 4 vezes, esperando mais a cada vez
+    for tentativa in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                dados = json.load(r)
+            break
+        except Exception as erro:
+            if tentativa == 3:
+                raise
+            print(f"série {codigo}: {erro}; nova tentativa em {10 * (tentativa + 1)}s")
+            time.sleep(10 * (tentativa + 1))
     pontos = []
     for p in dados:
         dia, mes, ano = p["data"].split("/")
@@ -127,10 +138,24 @@ def boletim_com_ia(ind):
 
 
 def main():
-    series = {}
+    # se o BC estiver fora do ar, aproveito a última versão salva daquela série
+    anterior = {}
+    if SAIDA.exists():
+        anterior = json.loads(SAIDA.read_text(encoding="utf-8")).get("series", {})
+    series, falhas = {}, []
     for chave, s in SERIES.items():
-        series[chave] = baixar_serie(s["codigo"], s["dias"])
+        try:
+            series[chave] = baixar_serie(s["codigo"], s["dias"])
+        except Exception as erro:
+            if chave not in anterior:
+                raise
+            print(f"{s['nome']}: API indisponível ({erro}); mantendo os dados anteriores")
+            series[chave] = anterior[chave]["pontos"]
+            falhas.append(chave)
         print(f"{s['nome']:<42} {len(series[chave]):>4} pontos, último {series[chave][-1]}")
+    if len(falhas) == len(SERIES):
+        print("Banco Central fora do ar em todas as séries: radar mantido como estava.")
+        return
     ind = indicadores(series)
     texto, origem = boletim_com_ia(ind)
     if not texto:

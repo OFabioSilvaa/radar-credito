@@ -1,0 +1,32 @@
+# Atualiza o Radar do Crédito sozinho, de hora em hora, nos dias úteis.
+# Grátis em repositório público. Para o boletim com IA, crie o secret
+# GEMINI_API_KEY em Settings > Secrets and variables > Actions.
+name: Atualizar radar
+
+on:
+  schedule:
+    - cron: "15 10-22 * * 1-5"   # de hora em hora, das 7h15 às 19h15 de Brasília, segunda a sexta
+  workflow_dispatch:              # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscar dados e gerar boletim
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/atualizar.py
+      - name: Salvar se algo mudou
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add data/radar.json
+          git diff --staged --quiet || git commit -m "Atualiza radar $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push

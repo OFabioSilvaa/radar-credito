@@ -1,17 +1,17 @@
 {
- "atualizado_em": "2026-12-23T23:32",
+ "atualizado_em": "2026-12-24T14:14",
  "boletim": {
-  "texto": "A Selic está em 13,75% ao ano e a inflação de 12 meses em 4,82%, o que deixa o juro real perto de 8,52%. O consignado custa em média 28,28% ao ano, 1,09 ponto(s) acima de um ano antes, contra 113,76% do crédito pessoal sem consignação. O dólar PTAX fechou em R$ 5,6568, -5,26% em 30 dias.",
+  "texto": "A Selic está em 13,75% ao ano e a inflação de 12 meses em 4,82%, o que deixa o juro real perto de 8,52%. O consignado custa em média 28,28% ao ano, 1,09 ponto(s) acima de um ano antes, contra 113,76% do crédito pessoal sem consignação. O dólar PTAX fechou em R$ 5,6779, -3,06% em 30 dias.",
   "origem": "regras"
  },
  "indicadores": {
   "selic": 13.75,
   "ipca_12m": 4.82,
   "juro_real": 8.52,
-  "dolar": 5.6568,
-  "dolar_data": "2026-12-23",
-  "dolar_var_dia_pct": -0.12,
-  "dolar_var_30d_pct": -5.26,
+  "dolar": 5.6779,
+  "dolar_data": "2026-12-24",
+  "dolar_var_dia_pct": 0.37,
+  "dolar_var_30d_pct": -3.06,
   "consignado": 28.28,
   "consignado_mes": "2026-10-01",
   "consignado_var_12m_pp": 1.09,
@@ -25,10 +25,6 @@
    "unidade": "% ao ano",
    "codigo_sgs": 432,
    "pontos": [
-    {
-     "data": "2025-11-18",
-     "valor": 15.0
-    },
     {
      "data": "2025-11-19",
      "valor": 15.0
@@ -1628,6 +1624,10 @@
     {
      "data": "2026-12-23",
      "valor": 13.75
+    },
+    {
+     "data": "2026-12-24",
+     "valor": 13.75
     }
    ]
   },
@@ -1636,10 +1636,6 @@
    "unidade": "R$",
    "codigo_sgs": 1,
    "pontos": [
-    {
-     "data": "2026-06-26",
-     "valor": 5.1695
-    },
     {
      "data": "2026-06-29",
      "valor": 5.1717
@@ -2135,6 +2131,10 @@
     {
      "data": "2026-12-23",
      "valor": 5.6568
+    },
+    {
+     "data": "2026-12-24",
+     "valor": 5.6779
     }
    ]
   },

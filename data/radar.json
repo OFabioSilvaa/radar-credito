@@ -1,23 +1,23 @@
 {
- "atualizado_em": "2026-12-25T23:17",
+ "atualizado_em": "2026-12-28T17:47",
  "boletim": {
-  "texto": "A Selic está em 13,75% ao ano e a inflação de 12 meses em 4,82%, o que deixa o juro real perto de 8,52%. O consignado custa em média 28,28% ao ano, 1,09 ponto(s) acima de um ano antes, contra 113,76% do crédito pessoal sem consignação. O dólar PTAX fechou em R$ 5,6779, -3,06% em 30 dias.",
+  "texto": "A Selic está em 13,75% ao ano e a inflação de 12 meses em 4,82%, o que deixa o juro real perto de 8,52%. O consignado custa em média 28,77% ao ano, 1,73 ponto(s) acima de um ano antes, contra 120,01% do crédito pessoal sem consignação. O dólar PTAX fechou em R$ 5,6691, +2,27% em 30 dias.",
   "origem": "regras"
  },
  "indicadores": {
   "selic": 13.75,
   "ipca_12m": 4.82,
   "juro_real": 8.52,
-  "dolar": 5.6779,
-  "dolar_data": "2026-12-24",
-  "dolar_var_dia_pct": 0.37,
-  "dolar_var_30d_pct": -3.06,
-  "consignado": 28.28,
-  "consignado_mes": "2026-10-01",
-  "consignado_var_12m_pp": 1.09,
-  "consignado_inss": 23.31,
-  "nao_consignado": 113.76,
-  "spread_consignado_selic_pp": 14.53
+  "dolar": 5.6691,
+  "dolar_data": "2026-12-28",
+  "dolar_var_dia_pct": -0.15,
+  "dolar_var_30d_pct": 2.27,
+  "consignado": 28.77,
+  "consignado_mes": "2026-11-01",
+  "consignado_var_12m_pp": 1.73,
+  "consignado_inss": 23.82,
+  "nao_consignado": 120.01,
+  "spread_consignado_selic_pp": 15.02
  },
  "series": {
   "selic_meta": {
@@ -25,18 +25,6 @@
    "unidade": "% ao ano",
    "codigo_sgs": 432,
    "pontos": [
-    {
-     "data": "2025-11-20",
-     "valor": 15.0
-    },
-    {
-     "data": "2025-11-21",
-     "valor": 15.0
-    },
-    {
-     "data": "2025-11-22",
-     "valor": 15.0
-    },
     {
      "data": "2025-11-23",
      "valor": 15.0
@@ -1628,6 +1616,18 @@
     {
      "data": "2026-12-25",
      "valor": 13.75
+    },
+    {
+     "data": "2026-12-26",
+     "valor": 13.75
+    },
+    {
+     "data": "2026-12-27",
+     "valor": 13.75
+    },
+    {
+     "data": "2026-12-28",
+     "valor": 13.75
     }
    ]
   },
@@ -1636,14 +1636,6 @@
    "unidade": "R$",
    "codigo_sgs": 1,
    "pontos": [
-    {
-     "data": "2026-06-29",
-     "valor": 5.1717
-    },
-    {
-     "data": "2026-06-30",
-     "valor": 5.1766
-    },
     {
      "data": "2026-07-01",
      "valor": 5.195
@@ -2135,6 +2127,10 @@
     {
      "data": "2026-12-24",
      "valor": 5.6779
+    },
+    {
+     "data": "2026-12-28",
+     "valor": 5.6691
     }
    ]
   },
@@ -2353,6 +2349,10 @@
     {
      "data": "2026-10-01",
      "valor": 28.28
+    },
+    {
+     "data": "2026-11-01",
+     "valor": 28.77
     }
    ]
   },
@@ -2460,6 +2460,10 @@
     {
      "data": "2026-10-01",
      "valor": 23.31
+    },
+    {
+     "data": "2026-11-01",
+     "valor": 23.82
     }
    ]
   },
@@ -2558,15 +2562,19 @@
     },
     {
      "data": "2026-08-01",
-     "valor": 110.37
+     "valor": 110.45
     },
     {
      "data": "2026-09-01",
-     "valor": 110.94
+     "valor": 112.09
     },
     {
      "data": "2026-10-01",
-     "valor": 113.76
+     "valor": 113.85
+    },
+    {
+     "data": "2026-11-01",
+     "valor": 120.01
     }
    ]
   }
